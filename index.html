@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>MANUAL GUÍA DE SUPLEMENTOS · HGW</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Orbitron:wght@600;700;800&display=swap');
+:root{--bg:#04100a;--mid:#0b2615;--pa:#103820;--cy:#39e28f;--gold:#f5c542;--hi:#eafef3;--lo:#a1c8b3;--ac:#39e28f}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{min-height:100vh;min-height:100dvh;color:var(--hi);font-family:'Montserrat',Arial,sans-serif;
+ background:radial-gradient(ellipse 60% 40% at 20% 10%,rgba(57,226,143,.2),transparent 60%),radial-gradient(ellipse 55% 45% at 85% 90%,rgba(34,194,184,.14),transparent 60%),linear-gradient(160deg,var(--bg),var(--mid) 50%,var(--bg));
+ background-attachment:fixed;display:flex;flex-direction:column;align-items:center;overflow-x:hidden;position:relative;
+ padding:clamp(18px,4vw,28px) 14px max(28px,env(safe-area-inset-bottom))}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.star{position:absolute;background:#fff;border-radius:50%;opacity:.4;animation:tw linear infinite}
+@keyframes tw{0%,100%{opacity:.12}50%{opacity:.8}}
+.aurora{position:fixed;inset:-30%;z-index:0;pointer-events:none;background:conic-gradient(from 0deg at 50% 50%,rgba(57,226,143,.07),transparent 30%,rgba(34,194,184,.07) 55%,transparent 80%,rgba(57,226,143,.07));animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.brand{position:absolute;top:clamp(12px,3vw,22px);left:clamp(12px,3vw,22px);z-index:10;width:clamp(44px,10vw,66px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:#0f351e;border:2px solid rgba(57,226,143,.6);box-shadow:0 0 18px rgba(57,226,143,.4)}
+.brand img{width:100%;height:100%;object-fit:contain;padding:4px;display:none}
+.brand b{font:800 clamp(.6rem,2.4vw,.8rem)/1 'Orbitron',sans-serif;color:var(--cy);letter-spacing:1px}
+header{position:relative;z-index:2;text-align:center;margin-top:clamp(10px,2vw,18px);max-width:680px;width:100%}
+.wordmark{font:800 clamp(1.5rem,6.4vw,2.4rem)/1 'Orbitron',sans-serif;letter-spacing:clamp(3px,1.4vw,8px);background:linear-gradient(180deg,#f2fdf7,#b4f2d3 35%,#59c48b 70%,#246b45);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 16px rgba(57,226,143,.4))}
+.tagline{margin-top:8px;font-size:clamp(.7rem,2.4vw,.85rem);font-weight:600;letter-spacing:2px;color:var(--lo)}
+.badge{margin-top:12px;display:inline-flex;align-items:center;gap:8px;font:600 clamp(.56rem,1.9vw,.64rem) 'Orbitron',sans-serif;letter-spacing:2px;color:var(--cy);padding:5px 14px;border:1px solid rgba(57,226,143,.35);border-radius:20px;background:rgba(57,226,143,.06)}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--cy);box-shadow:0 0 8px var(--cy);animation:bl 1.6s infinite}
+@keyframes bl{50%{opacity:.25}}
+main{position:relative;z-index:2;width:min(860px,100%);margin-top:clamp(18px,4vw,30px)}
+.panel{background:linear-gradient(160deg,rgba(16,56,32,.78),rgba(6,22,12,.9));border:1px solid rgba(140,240,190,.18);border-radius:22px;padding:clamp(16px,4vw,28px);box-shadow:0 10px 40px rgba(0,0,0,.45),0 0 40px rgba(57,226,143,.12)}
+.intro p{font-size:clamp(.8rem,2.6vw,.95rem);line-height:1.65;color:var(--lo);text-align:center;margin:0 auto 12px;max-width:640px}
+.intro p b{color:var(--hi)}
+.search{position:relative;margin:18px auto 14px;max-width:640px}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:var(--cy);fill:none;stroke-width:2;stroke-linecap:round}
+.search input{width:100%;padding:16px 16px 16px 46px;font:600 1rem 'Montserrat',sans-serif;color:var(--hi);background:rgba(4,16,10,.7);border:2px solid rgba(57,226,143,.4);border-radius:16px;outline:0;transition:border-color .2s,box-shadow .2s}
+.search input::placeholder{color:var(--lo);font-weight:500}
+.search input:focus{border-color:var(--cy);box-shadow:0 0 22px rgba(57,226,143,.35)}
+.count{text-align:center;font:600 .65rem 'Orbitron',sans-serif;letter-spacing:1.5px;color:var(--lo);margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px}
+.tile{display:flex;align-items:center;gap:10px;text-align:left;cursor:pointer;color:var(--hi);font:600 .82rem/1.25 'Montserrat',sans-serif;padding:13px 14px;min-height:54px;border-radius:14px;border:1px solid color-mix(in srgb,var(--ac) 45%,#1c5033);background:linear-gradient(160deg,rgba(16,56,32,.88),rgba(6,22,12,.92));box-shadow:0 3px 10px rgba(0,0,0,.4);transition:transform .15s,box-shadow .2s}
+.tile::before{content:'';flex:none;width:9px;height:9px;border-radius:50%;background:var(--ac);box-shadow:0 0 10px var(--ac)}
+.tile:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.5),0 0 20px color-mix(in srgb,var(--ac) 45%,transparent)}
+.tile:active{transform:scale(.97)}
+.tile:focus-visible,.btn:focus-visible,.back:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.empty{display:none;text-align:center;color:var(--lo);padding:24px 8px;font-size:.9rem}
+.detail{display:none}
+.detail.show{display:block;animation:pop .45s cubic-bezier(.2,1.2,.4,1)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}}
+.back{display:inline-flex;align-items:center;gap:8px;cursor:pointer;background:rgba(57,226,143,.08);border:1px solid rgba(57,226,143,.4);color:var(--cy);font:700 .7rem 'Orbitron',sans-serif;letter-spacing:1px;padding:11px 18px;border-radius:24px;margin-bottom:16px}
+.dcard{border-left:6px solid var(--ac);border-radius:16px;padding:clamp(14px,4vw,24px);background:linear-gradient(160deg,rgba(16,56,32,.85),rgba(6,22,12,.95));box-shadow:0 0 34px color-mix(in srgb,var(--ac) 28%,transparent)}
+.dcard h2{font:700 clamp(1rem,4.2vw,1.35rem)/1.3 'Orbitron',sans-serif;color:var(--hi)}
+.dcard .lead{margin-top:8px;font-size:clamp(.82rem,2.6vw,.92rem);line-height:1.6;color:var(--lo)}
+.sups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:18px}
+.sup{padding:14px 16px;border-radius:14px;background:rgba(4,16,10,.55);border:1px solid color-mix(in srgb,var(--ac) 40%,#1c5033)}
+.sup h4{display:flex;align-items:center;gap:10px;font:700 .8rem/1.3 'Orbitron',sans-serif;color:var(--ac)}
+.sup h4::before{content:'';flex:none;width:8px;height:8px;border-radius:50%;background:var(--ac);box-shadow:0 0 8px var(--ac)}
+.sup p{margin-top:8px;font-size:.84rem;line-height:1.55;color:var(--lo)}
+.warn{margin-top:16px;padding:12px 14px;border-radius:12px;font-weight:700;font-size:.85rem;line-height:1.5;color:#ff9a9a;background:rgba(255,80,80,.08);border:1px solid rgba(255,120,120,.4)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{flex:1 1 150px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none;cursor:pointer;border:0;font:700 .72rem 'Orbitron',sans-serif;letter-spacing:1px;padding:14px 16px;min-height:48px;border-radius:28px;transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.b-copy{color:#041c10;background:linear-gradient(180deg,var(--cy),#17b06b);box-shadow:0 0 18px rgba(57,226,143,.45)}
+.b-wa{color:#fff;background:linear-gradient(180deg,#2fd36b,#128c4a);box-shadow:0 0 18px rgba(37,211,102,.4)}
+.b-con{color:#041c10;background:linear-gradient(180deg,#fff,#cfe9db);box-shadow:0 0 16px rgba(255,255,255,.3)}
+.note{margin-top:18px;text-align:center;font-style:italic;font-size:.78rem;line-height:1.55;color:var(--lo);padding:14px;border-radius:12px;background:rgba(57,226,143,.06);border:1px solid rgba(57,226,143,.15)}
+.cta{display:flex;justify-content:center;margin-top:18px}
+.cta .btn{flex:0 1 380px}
+#toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;z-index:60;background:#0f351e;color:var(--hi);border:1px solid var(--cy);padding:12px 20px;border-radius:24px;font-size:.82rem;font-weight:600;box-shadow:0 0 24px rgba(57,226,143,.4);transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+footer{position:relative;z-index:2;margin-top:clamp(26px,6vw,42px);text-align:center;font-size:clamp(.6rem,2vw,.7rem);color:var(--lo);opacity:.75;max-width:520px}
+@media(max-width:420px){.btn{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.aurora,.star,.badge i{animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="brand"><img id="logo" alt="Logo HGW"><b id="mono">HGW</b></div>
+<div class="aurora"></div><div id="stars"></div><canvas id="fx"></canvas>
+
+<header>
+  <div class="wordmark">HGW</div>
+  <p class="tagline">Manual guía de suplementos</p>
+  <div class="badge"><i></i>Bienestar integral</div>
+</header>
+
+<main>
+  <section class="panel intro" id="home">
+    <p><b>Bienestar integral y nutrición avanzada.</b> Bienvenidos. Este espacio ha sido desarrollado bajo la visión médica experta de la Dra. Deming Li, para ofrecerle soluciones confiables en suplementación alimenticia.</p>
+    <p>Hemos seleccionado la línea de productos Health Green World (HGW) como nuestro principal aliado para apoyar el tratamiento de diversas dolencias y potenciar su salud general.</p>
+    <div class="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Escribe una dolencia: diabetes, gastritis, estrés…" autocomplete="off" aria-label="Buscar dolencia">
+    </div>
+    <div class="count" id="count"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty">No encontramos esa dolencia. Prueba con otra palabra.</div>
+  </section>
+
+  <section class="detail" id="detail">
+    <button class="back" id="back">← Volver al buscador</button>
+    <div class="dcard" id="dcard">
+      <h2 id="dTitle"></h2>
+      <p class="lead" id="dLead"></p>
+      <div class="sups" id="dSups"></div>
+      <div class="warn" id="dWarn" hidden></div>
+      <div class="actions">
+        <button class="btn b-copy" id="copy">Copiar info</button>
+        <button class="btn b-wa" id="wa">Enviar por WhatsApp</button>
+        <button class="btn" id="back2" style="background:rgba(57,226,143,.1);color:var(--cy);border:1px solid rgba(57,226,143,.5)">Volver al buscador</button>
+      </div>
+    </div>
+    <p class="note" id="note"></p>
+    <div class="cta"><a class="btn b-con" href="https://multilabintl.wixsite.com/consulta-marce-hgw2" target="_blank" rel="noopener noreferrer">CONSULTA PERSONAL</a></div>
+  </section>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<footer>Copyright©2026. Propiedad de TechRep S.R.L. Todos los derechos reservados.</footer>
+
+<script>
+const LOGO_SRC='https://static.wixstatic.com/media/d00cad_a73297e5a2a34f55a3233e9a439edaf1~mv2.png';
+const NOTE='Esta información se basa en los beneficios generales descritos por Health Green World (HGW). No sustituye el consejo médico profesional. Consulte siempre a su médico antes de iniciar cualquier suplemento.';
+const L=[['autismo','Autismo'],['alzheimer','Alzheimer'],['parkinson','Parkinson'],['ninos','Especial para Niños'],['acne','Acné'],['alergias','Alergias'],['anemia','Anemia'],['artritis','Artritis'],['asma','Asma y Tuberculosis'],['bajar-peso','Bajar de Peso'],['bulimia','Bulimia'],['cancer-colon','Cáncer de Colon'],['cancer-matriz','Cáncer de Matriz / Útero'],['cancer-mama','Cáncer de Mama'],['chagas','Chagas'],['conductores','Conductores de Automóvil'],['diabetes','Diabetes'],['dengue','Dengue'],['dolor-cabeza','Dolor de Cabeza o Resfrío'],['dolor-huesos','Dolor de Huesos'],['embarazadas','Embarazadas'],['embolia','Embolia'],['epilepsia','Epilepsia'],['estres','Estrés'],['estrenimiento','Estreñimiento'],['gastritis','Gastritis'],['helicobacter','Helicobacter Pylori'],['hernia','Hernia Inguinal'],['herpes-zoster','Herpes Zoster'],['higado-graso','Hígado Graso'],['infecciones-urinarias','Infecciones Urinarias'],['infertilidad','Infertilidad'],['inflamacion-vesicula','Inflamación de la Vesícula'],['leucemia','Leucemia'],['lupus','Lupus'],['madres','Madres de Familia'],['mareos-vertigo','Mareos o Vértigo'],['menopausia','Menopausia'],['migranas','Migrañas'],['nervios-paralisis','Nervios o Parálisis'],['poliglobulia','Poliglobulia'],['prevencion-cancer','Prevención del Cáncer'],['presion-alta','Presión Alta'],['presion-baja','Presión Baja'],['problemas-respiratorios','Problemas Respiratorios'],['problemas-vista','Problemas de la Vista'],['produccion-leche','Producción de Leche Materna'],['prostata-inflamada','Próstata Inflamada'],['quistes','Quistes'],['rinones-inflamados','Riñones Inflamados'],['salud-cerebro','Salud del Cerebro'],['sinusitis','Sinusitis'],['subir-peso','Subir de Peso'],['tiroides','Tiroides'],['tumores','Tumores'],['ulceras-sangrantes','Úlceras Sangrantes'],['varices','Várices'],['vesicula-apendicitis-higado','Vesícula Inflamada, Apendicitis e Hígado Graso'],['vitiligo','Vitiligo'],['apendicitis','Apendicitis']];
+/* Formato: id:[intro,[ "Producto|Justificación", ...], nota opcional] */
+const D={
+autismo:['Los suplementos con antioxidantes y nutrientes pueden apoyar la salud cerebral y el sistema inmunológico.',['Berry Juice|Justificación: Por sus antioxidantes que ayudan a regular la respuesta inmune y apoyar la salud celular.','Espirulina|Justificación: Para aportar nutrientes esenciales, mejorar la energía y proporcionar proteínas y antioxidantes.','Zinc|Justificación: Apoya el desarrollo cognitivo y el sistema inmunológico.','Lactiberry|Justificación: Para beneficios antiinflamatorios y fortalecimiento de membranas celulares.']],
+alzheimer:['Antioxidantes de arándanos pueden ayudar a proteger contra el deterioro neuronal.',['Berry Coffee|Justificación: Reduce riesgos neurodegenerativos y proporciona energía natural con antioxidantes.','Berry Juice|Justificación: Alto en vitamina C y antioxidantes para la salud cerebral y agudeza visual.','Blueberry Candy|Justificación: Mantiene la visión saludable y aporta nutrientes esenciales de manera conveniente.','Espirulina|Justificación: Apoyo nutricional general con proteínas y antioxidantes.']],
+parkinson:['Suplementos antiinflamatorios y antioxidantes pueden contribuir al bienestar neuronal.',['Lactiberry|Justificación: Promueve actividad antiinflamatoria y regula la respuesta inmune.','Berry Coffee|Justificación: Potencia inmunológica contra neurodegeneración y reduce riesgos.','Zinc|Justificación: Apoyo inmunológico y cerebral esencial.','Berry Juice|Justificación: Fortalecimiento celular con alto contenido antioxidante.']],
+ninos:['Para niños con condiciones como autismo, se recomiendan formatos amigables y nutrientes para el desarrollo. Siempre bajo supervisión médica.',['Blueberry Candy|Justificación: Fácil de consumir, apoya la visión y proporciona nutrientes esenciales.','Zinc (Zimocal Kids)|Justificación: Para el crecimiento, desarrollo y sistema inmunológico en niños.','Berry Juice|Justificación: En dosis adecuadas, ofrece antioxidantes para la salud celular e inmunidad.','Espirulina|Justificación: Nutrientes para energía, proteínas y apoyo al desarrollo general.']],
+acne:['Suplementos que apoyan la detoxificación, equilibrio hormonal y salud de la piel.',['Pro Shaping Tea|Justificación: Ayuda en detox y equilibrio interno.','Ganoderma Coffee|Justificación: Propiedades antioxidantes y antiinflamatorias.','Berry Juice|Justificación: Alto contenido antioxidante para la piel.','Colágeno|Justificación: Mejora la elasticidad y regeneración cutánea.','Jabón de Tourmaline|Justificación: Limpieza profunda y apoyo tópico para la piel.']],
+alergias:['Productos que fortalecen el sistema inmunológico y reducen respuestas alérgicas.',['Berry Juice|Justificación: Antioxidantes para modular inmunidad.','Blueberry Coffee|Justificación: Soporte antioxidante general.','Ganoderma Plus|Justificación: Refuerzo inmunológico potente.','Spirulina Plus|Justificación: Nutrientes para balance inmunitario.','Lactiberry|Justificación: Efecto antiinflamatorio y regulador.']],
+anemia:['Productos que apoyan la formación de sangre, energía y nutrición.',['Pro Shaping Tea|Justificación: Detox y mejora absorción.','Spirulina Plus|Justificación: Hierro natural y nutrientes completos.','Blueberry Protein|Justificación: Proteínas y soporte nutricional.','Ganoderma Coffee|Justificación: Energía y antioxidantes.','Selenio|Justificación: Apoyo antioxidante y metabólico.']],
+artritis:['Apoyo antiinflamatorio, articular y regenerativo (siempre bajo supervisión médica).',['Cordyceps|Justificación: Propiedades antiinflamatorias que ayudan a aliviar molestias articulares.','Colágeno|Justificación: Fortalece y regenera cartílagos y tejido conectivo.','Zimocal|Justificación: Aporte de calcio y minerales para la salud ósea y articular.']],
+asma:['Suplementos con acción respiratoria, antiinflamatoria y fortalecimiento pulmonar.',['Cordyceps Coffee|Justificación: Soporte respiratorio y energía.','Blueberry Protein|Justificación: Nutrición y antioxidantes.','Cordyceps Plus|Justificación: Beneficios pulmonares específicos.','Phyto Vitaly|Justificación: Vitalidad y soporte general.','Berry Juice|Justificación: Antioxidantes para vias respiratorias.']],
+'bajar-peso':['Apoyo metabólico, detox y saciedad.',['Chang Jing Jing|Justificación: Regulación digestiva.','Pro Shaping Tea|Justificación: Control de apetito y detox.','Spirulina Plus|Justificación: Nutrientes sin calorías.','Lactiberry|Justificación: Antiinflamatorio.','Blueberry Protein|Justificación: Saciedad proteica.'],'Nota: Debe reemplazar dos comidas al día con estos suplementos.'],
+bulimia:['Apoyo digestivo, emocional y nutricional equilibrado.',['Chang Jing Jing|Justificación: Regulación digestiva y detox.','Lactiberry|Justificación: Antiinflamatorio intestinal.','Spirulina Plus|Justificación: Nutrientes completos y balance.','Blueberry Coffee|Justificación: Antioxidantes y energía estable.']],
+'cancer-colon':['Apoyo inmunológico, detox y antioxidante (siempre bajo supervisión médica estricta).',['Chang Jing Jing|Justificación: Regulación intestinal y detox.','Lactiberry|Justificación: Antiinflamatorio y protección celular.','Jimpure Tea|Justificación: Limpieza y soporte digestivo.','Spirulina Plus|Justificación: Nutrientes y antioxidantes potentes.','Berry Juice|Justificación: Alto poder antioxidante.','Blueberry Protein|Justificación: Soporte nutricional y recuperación.']],
+'cancer-matriz':['Apoyo hormonal, inmunológico y antioxidante (consultar médico siempre).',['Pro Shaping Tea|Justificación: Detox y equilibrio.','Omega|Justificación: Antiinflamatorio y salud celular.','Spirulina Plus|Justificación: Nutrientes y defensa inmunológica.','Lactiberry|Justificación: Protección celular y antiinflamatorio.','Ganoderma Plus|Justificación: Refuerzo inmunológico potente.','Phyto Vitaly|Justificación: Vitalidad y soporte general.']],
+'cancer-mama':['Apoyo antioxidante, inmunológico y hormonal (siempre con supervisión médica).',['Pro Shaping Tea|Justificación: Detox y equilibrio.','Spirulina Plus|Justificación: Nutrientes y antioxidantes.','Nattokinasa|Justificación: Circulación y soporte vascular.','Extracto de Semilla de Uva|Justificación: Potente antioxidante.','Trebol Coffee|Justificación: Balance hormonal.']],
+chagas:['Suplementos con acción antiparasitaria, inmunológica y detox.',['Berrygano Coffee|Justificación: Soporte inmunológico y antioxidante.','Spirulina Plus|Justificación: Nutrientes esenciales y detox.','Omega|Justificación: Antiinflamatorio y salud cardiovascular.','Blueberry Protein|Justificación: Proteínas y recuperación.','Chitosan|Justificación: Ayuda en detox y captación de toxinas.']],
+conductores:['Apoyo energético, concentración y recuperación muscular.',['Chang Jing Jing|Justificación: Digestión y detox.','Pro Shaping Tea|Justificación: Energía y control de peso.','Lactiberry|Justificación: Antiinflamatorio y recuperación.','Spirulina Plus|Justificación: Nutrientes y resistencia.','Cordyceps Coffee|Justificación: Energía y oxigenación.','Blueberry Protein|Justificación: Recuperación muscular.']],
+diabetes:['Apoyo en control glucémico, antioxidantes y metabolismo (consultar médico).',['Pro Shaping Tea|Justificación: Control de peso y detox.','Spirulina Plus|Justificación: Nutrientes y estabilidad metabólica.','Blueberry Coffee|Justificación: Antioxidantes y energía sin picos.','Phyto Vitaly|Justificación: Vitalidad y soporte general.','Lactiberry|Justificación: Probióticos y enzimas que apoyan la flora intestinal y el equilibrio metabólico.','Blueberry Candy|Justificación: Antioxidantes de fácil consumo, sin picos de azúcar.','Omega 3-6-9|Justificación: Apoyo cardiovascular y antiinflamatorio.','Cordyceps Cápsulas|Justificación: Soporte energético y metabólico.']],
+dengue:['Apoyo inmunológico, hidratación y recuperación (seguir indicaciones médicas).',['Berry Juice|Justificación: Antioxidantes y vitamina C.','Ganoderma Coffee|Justificación: Refuerzo inmunológico.','Probióticos|Justificación: Salud intestinal y defensa.','Spirulina Plus|Justificación: Nutrientes y plaquetas.','Blueberry Candy|Justificación: Antioxidantes fáciles de consumir.']],
+'dolor-cabeza':['Apoyo inmunológico, energía y alivio.',['Berry Juice|Justificación: Antioxidantes y vitamina C.','Spirulina Plus|Justificación: Nutrientes y defensa.','Energy Drink|Justificación: Energía y concentración.','Zinc|Justificación: Refuerzo inmunológico.','Blueberry Coffee|Justificación: Antioxidantes y alivio.']],
+'dolor-huesos':['Apoyo articular, óseo y antiinflamatorio.',['Lactiberry|Justificación: Antiinflamatorio celular.','Spirulina Plus|Justificación: Nutrientes y minerales.','Calcio|Justificación: Fortalecimiento óseo.','Colágeno|Justificación: Articulaciones y cartílago.','Acty Rhiz|Justificación: Acción antiinflamatoria.','Blueberry Candy|Justificación: Antioxidantes fáciles.']],
+embarazadas:['Apoyo nutricional, inmunológico y desarrollo fetal (consultar obstetra).',['Probióticos|Justificación: Salud intestinal.','Omega|Justificación: Desarrollo cerebral fetal.','Zimocal|Justificación: Calcio y minerales.','Blueberry Protein|Justificación: Proteínas seguras.','Ganoderma Coffee|Justificación: Refuerzo inmunológico suave.']],
+embolia:['Apoyo circulatorio, antioxidante y recuperación (urgente consulta médica).',['Blueberry Coffee|Justificación: Antioxidantes y circulación.','Spirulina Plus|Justificación: Nutrientes y detox.','Lecitina|Justificación: Salud vascular.','Zimocal|Justificación: Calcio y soporte óseo/vascular.','Selenio|Justificación: Antioxidante potente.','Extracto de Semilla de Uva|Justificación: Protección vascular.']],
+epilepsia:['Apoyo neuronal, antioxidante y estabilidad (consultar neurólogo).',['Blueberry Coffee|Justificación: Antioxidantes cerebrales.','Spirulina Plus|Justificación: Nutrientes y balance.','Lecitina|Justificación: Salud neuronal y membranas.','Lactiberry|Justificación: Antiinflamatorio cerebral.','Extracto de Semilla de Uva|Justificación: Protección neuronal.']],
+estres:['Apoyo energético, relajación y balance nervioso.',['Berry Juice|Justificación: Antioxidantes y calma.','Energy Drink|Justificación: Energía sin nerviosismo.','Spirulina Plus|Justificación: Nutrientes y resistencia.','Blueberry Coffee|Justificación: Antioxidantes y claridad mental.','Zimocal|Justificación: Balance mineral y calma.']],
+estrenimiento:['Apoyo digestivo, regularidad y detox.',['Chang Jing Jing|Justificación: Regulación intestinal.','Pro Shaping Tea|Justificación: Limpieza y tránsito.','Spirulina|Justificación: Fibra y nutrientes.','Lactiberry|Justificación: Flora intestinal y antiinflamatorio.','Ganoderma Coffee|Justificación: Detox y balance.']],
+gastritis:['Apoyo digestivo, antiinflamatorio y protección mucosa.',['Chang Jing Jing|Justificación: Regulación y calma gástrica.','Pro Shaping Tea|Justificación: Detox suave.','Lactiberry|Justificación: Protección mucosa y antiinflamatorio.','Spirulina Plus|Justificación: Nutrientes y reparación.','Blueberry Protein|Justificación: Proteínas suaves y antioxidantes.']],
+hernia:['Apoyo muscular, antiinflamatorio y recuperación (consultar cirujano).',['Pro Shaping Tea|Justificación: Control de peso y detox.','Lactiberry|Justificación: Antiinflamatorio y reparación.','Blueberry Protein|Justificación: Proteínas para tejido.','Spirulina Plus|Justificación: Nutrientes y fuerza.','Omega|Justificación: Antiinflamatorio y salud tisular.'],'Nota: Debe fajarse / usar faja según indicación médica.'],
+madres:['Apoyo energético, hormonal y bienestar general.',['Chang Jing Jing|Justificación: Digestión y detox diario.','Pro Shaping Tea|Justificación: Energía y control de peso.','Trebol Coffee|Justificación: Balance hormonal.','Omega|Justificación: Salud cerebral y cardiovascular.','Energy Drink|Justificación: Energía sostenida.']],
+helicobacter:['Apoyo digestivo, antibacteriano y antiinflamatorio.',['Chang Jing Jing|Justificación: Regulación intestinal y detox.','Pro Shaping Tea|Justificación: Limpieza y soporte digestivo.','Lactiberry|Justificación: Antiinflamatorio y protección mucosa.','Ganoderma Plus|Justificación: Refuerzo inmunológico.','Phyto Vitaly|Justificación: Vitalidad y soporte general.','Spirulina Plus|Justificación: Nutrientes y balance.']],
+'herpes-zoster':['Apoyo inmunológico, antiviral y cuidado de la piel.',['Pro Shaping Tea|Justificación: Detox y equilibrio.','Berry Juice|Justificación: Antioxidantes y vitamina C.','Ganoderma Plus|Justificación: Refuerzo inmunológico.','Extracto de Semilla de Uva|Justificación: Potente antioxidante y antiviral.','Jabón de Tourmaline|Justificación: Limpieza tópica y alivio cutáneo.','Pasta Dental|Justificación: Apoyo general para higiene.']],
+'higado-graso':['Apoyo hepático, detox y antiinflamatorio.',['Chang Jing Jing|Justificación: Detox y regulación.','Pro Shaping Tea|Justificación: Limpieza hepática.','Lactiberry|Justificación: Antiinflamatorio y protección celular.','Omega|Justificación: Salud hepática y antiinflamatorio.','Phyto Vitaly|Justificación: Vitalidad y soporte general.']],
+'vesicula-apendicitis-higado':['Apoyo antiinflamatorio, detox y digestivo (consultar médico urgente).',['Pro Shaping Tea|Justificación: Detox y limpieza.','Chang Jing Jing|Justificación: Regulación intestinal.','Lactiberry|Justificación: Antiinflamatorio celular.','Omega|Justificación: Antiinflamatorio y salud.','Blueberry Coffee|Justificación: Antioxidantes y energía.']],
+'inflamacion-vesicula':['Apoyo antiinflamatorio y detox (consultar médico).',['Pro Shaping Tea|Justificación: Detox y limpieza.','Chang Jing Jing|Justificación: Regulación digestiva.','Lactiberry|Justificación: Antiinflamatorio.','Omega|Justificación: Antiinflamatorio general.','Blueberry Coffee|Justificación: Antioxidantes.']],
+'prostata-inflamada':['Apoyo antiinflamatorio, urinario y prostático.',['Chang Jing Jing|Justificación: Detox y regulación.','Lactiberry|Justificación: Antiinflamatorio celular.','Pro Shaping Tea|Justificación: Limpieza general.','Cordyceps Coffee|Justificación: Energía y soporte hormonal.','Phyto Vitaly|Justificación: Vitalidad y balance.']],
+'infecciones-urinarias':['Apoyo antibacteriano, antiinflamatorio y urinario.',['Chang Jing Jing|Justificación: Detox urinario.','Lactiberry|Justificación: Antiinflamatorio.','Pro Shaping Tea|Justificación: Limpieza.','Blueberry Coffee|Justificación: Antioxidantes.','Blueberry Candy|Justificación: Soporte fácil.','Toallas Diarias|Justificación: Higiene y prevención.']],
+infertilidad:['Apoyo hormonal, nutricional y reproductivo.',['Pro Shaping Tea|Justificación: Equilibrio hormonal.','Spirulina Plus|Justificación: Nutrientes esenciales.','Cordyceps Coffee|Justificación: Energía y vitalidad.','Blueberry Candy|Justificación: Antioxidantes.','Toallas Diarias|Justificación: Higiene reproductiva.']],
+'rinones-inflamados':['Apoyo renal, detox y antiinflamatorio.',['Pro Shaping Tea|Justificación: Detox renal.','Spirulina Plus|Justificación: Nutrientes y balance.','Cordyceps Coffee|Justificación: Soporte energético.','Omega|Justificación: Antiinflamatorio.','Lactiberry|Justificación: Protección celular.']],
+lupus:['Apoyo inmunológico, antiinflamatorio y antioxidante.',['Ashwagandha Coffee|Justificación: Reducción de estrés y antiinflamatorio.','Spirulina Plus|Justificación: Nutrientes y defensa.','Blueberry Candy|Justificación: Antioxidantes fáciles.','Phyto Vitaly|Justificación: Vitalidad.','Blueberry Protein|Justificación: Soporte nutricional.','Ganoderma Plus|Justificación: Refuerzo inmunológico.']],
+leucemia:['Apoyo inmunológico y nutricional (siempre bajo supervisión oncológica).',['Black Tea Coffee|Justificación: Antioxidantes potentes.','Calcio|Justificación: Soporte óseo.','Colágeno|Justificación: Reparación tisular.','Selenio|Justificación: Antioxidante.','Spirulina Plus|Justificación: Nutrientes completos.','Blueberry Protein|Justificación: Proteínas y recuperación.']],
+migranas:['Apoyo neuronal, antiinflamatorio y relajación.',['Lecitina|Justificación: Salud neuronal.','Spirulina Plus|Justificación: Nutrientes y balance.','Berry Juice|Justificación: Antioxidantes.','Blueberry Coffee|Justificación: Energía sin picos.','Jimpure Tea|Justificación: Detox y calma.']],
+menopausia:['Apoyo hormonal, óseo y nutricional.',['Colágeno|Justificación: Piel y articulaciones.','Cordyceps|Justificación: Energía y balance.','Zimocal|Justificación: Calcio para huesos.','Spirulina Plus|Justificación: Nutrientes completos.','Trebol Coffee|Justificación: Balance hormonal.']],
+'mareos-vertigo':['Apoyo circulatorio y neuronal.',['Spirulina Plus|Justificación: Nutrientes y oxigenación.','Ganoderma Coffee|Justificación: Refuerzo inmunológico.','Blueberry Protein|Justificación: Energía estable.','Selenio|Justificación: Antioxidante.','Extracto de Semilla de Uva|Justificación: Circulación cerebral.']],
+'nervios-paralisis':['Apoyo neuronal, antioxidante y recuperación.',['Blueberry Coffee|Justificación: Antioxidantes cerebrales.','Spirulina Plus|Justificación: Nutrientes y reparación.','Omega|Justificación: Salud nerviosa.','Berry Juice|Justificación: Vitaminas y antioxidantes.','Blueberry Candy|Justificación: Soporte fácil.','Jabón de Tourmaline|Justificación: Alivio tópico.']],
+poliglobulia:['Apoyo circulatorio y detox.',['Blueberry Coffee|Justificación: Antioxidantes y circulación.','Spirulina Plus|Justificación: Nutrientes y balance.','Berry Juice|Justificación: Hidratación y vitaminas.','Omega|Justificación: Salud vascular.','Jimpure Tea|Justificación: Detox.']],
+'problemas-respiratorios':['Apoyo pulmonar y antiinflamatorio.',['Jimpure Tea|Justificación: Limpieza vias respiratorias.','Cordyceps Plus|Justificación: Soporte pulmonar.','Lactiberry|Justificación: Antiinflamatorio.','Berry Juice|Justificación: Antioxidantes.','Spirulina Plus|Justificación: Nutrientes.','Blueberry Protein|Justificación: Energía y recuperación.']],
+'presion-baja':['Apoyo energético y circulatorio.',['Blueberry Coffee|Justificación: Energía natural.','Blueberry Protein|Justificación: Nutrición estable.','Spirulina Plus|Justificación: Minerales y balance.','Selenio|Justificación: Antioxidante.','Omega|Justificación: Salud vascular.']],
+'produccion-leche':['Apoyo lactacional y nutricional.',['Lactiberry|Justificación: Soporte para lactancia.','Blueberry Protein|Justificación: Proteínas para leche.','Blueberry Coffee|Justificación: Energía para madres.','Calcio|Justificación: Minerales esenciales.']],
+'presion-alta':['Apoyo cardiovascular y antiestrés.',['Lactiberry|Justificación: Antiinflamatorio vascular.','Spirulina Plus|Justificación: Minerales y balance.','Ganoderma Coffee|Justificación: Relajación y control.','Omega|Justificación: Salud arterial.','Blueberry Protein|Justificación: Nutrición sin sodio.']],
+'problemas-vista':['Apoyo ocular y antioxidante.',['Nutrivisión|Justificación: Soporte específico para visión.','Lactiberry|Justificación: Protección celular ocular.','Berry Juice|Justificación: Vitaminas para ojos.','Extracto de Semilla de Uva|Justificación: Antioxidante ocular.','Blueberry Coffee|Justificación: Antioxidantes naturales.']],
+'prevencion-cancer':['Apoyo antioxidante e inmunológico.',['Pro Shaping Tea|Justificación: Detox preventivo.','Extracto de Semilla de Uva|Justificación: Potente antioxidante.','Blueberry Coffee|Justificación: Antioxidantes diarios.','Spirulina Plus|Justificación: Nutrientes protectores.','Ganoderma Plus|Justificación: Refuerzo inmunológico.']],
+quistes:['Apoyo hormonal y antiinflamatorio.',['Chang Jing Jing|Justificación: Regulación y detox.','Lactiberry|Justificación: Antiinflamatorio.','Blueberry Coffee|Justificación: Antioxidantes.','Zinc|Justificación: Balance hormonal.','Blueberry Protein|Justificación: Soporte nutricional.']],
+'salud-cerebro':['Apoyo cognitivo y neuronal.',['Blueberry Candy|Justificación: Antioxidantes cerebrales.','Lecitina|Justificación: Membranas neuronales.','Extracto de Semilla de Uva|Justificación: Protección cerebral.','Phyto Vitaly|Justificación: Vitalidad mental.','Energy Drink|Justificación: Energía cognitiva.','Ashwagandha Coffee|Justificación: Reducción de estrés.']],
+sinusitis:['Apoyo antiinflamatorio y respiratorio.',['Spirulina Plus|Justificación: Nutrientes y defensa.','Omega|Justificación: Antiinflamatorio.','Jimpure Tea|Justificación: Limpieza sinusal.','Cordyceps|Justificación: Soporte respiratorio.','Berry Juice|Justificación: Antioxidantes.','Protector de Cuello|Justificación: Apoyo tópico.']],
+'subir-peso':['Apoyo nutricional y energético.',['Blueberry Coffee|Justificación: Energía y apetito.','Spirulina|Justificación: Nutrientes densos.','Blueberry Protein|Justificación: Ganancia muscular.','Cordyceps Coffee|Justificación: Vitalidad.','Phyto Vitaly|Justificación: Soporte general antes de comidas.'],'Nota: Phyto Vitaly antes de cada comida, Energy Drink durante el día.'],
+tiroides:['Apoyo hormonal y metabólico.',['Pasta Dental|Justificación: Higiene y absorción.','Blueberry Protein|Justificación: Nutrientes tiroidales.','Spirulina Plus|Justificación: Yodo natural.','Extracto de Semilla de Uva|Justificación: Antioxidante.','Omega|Justificación: Balance hormonal.']],
+tumores:['Apoyo antioxidante e inmunológico (siempre con oncólogo).',['Ashwagandha Coffee|Justificación: Antiestrés y antiinflamatorio.','Selenio|Justificación: Antioxidante celular.','Extracto de Semilla de Uva|Justificación: Potente protección.','Omega|Justificación: Antiinflamatorio.','Pro Shaping Tea|Justificación: Detox.']],
+vitiligo:['Apoyo inmunológico y cutáneo.',['Pro Shaping Tea|Justificación: Detox interno.','Blueberry Coffee|Justificación: Antioxidantes para piel.','Spirulina Plus|Justificación: Nutrientes y pigmentación.','Extracto de Semilla de Uva|Justificación: Protección cutánea.','Ganoderma Plus|Justificación: Refuerzo inmunológico.']],
+varices:['Apoyo circulatorio y antiinflamatorio.',['Blueberry Coffee|Justificación: Antioxidantes vasculares.','Lactiberry|Justificación: Antiinflamatorio.','Pro Shaping Tea|Justificación: Detox y circulación.','Omega|Justificación: Salud venosa.','Berry Juice|Justificación: Vitaminas para vasos.','Jabón de Tourmaline|Justificación: Alivio tópico.']],
+'ulceras-sangrantes':['Apoyo cicatrizante y digestivo.',['Lactiberry|Justificación: Protección mucosa.','Chang Jing Jing|Justificación: Regulación gástrica.','Probióticos|Justificación: Flora intestinal.','Blueberry Protein|Justificación: Reparación tisular.','Enzymas|Justificación: Digestión suave.']],
+apendicitis:['Apoyo digestivo, inmunológico y reparación tisular durante la recuperación (siempre bajo supervisión médica).',['Lactiberry|Justificación: Mezcla de Arándanos con Té Negro. Contiene probióticos y enzimas que ayudan a mejorar la flora intestinal, fortalecer el sistema inmunológico y proteger contra infecciones.','Fresh Drink Chang Jing|Justificación: Bebida natural diseñada para el equilibrio corporal que apoya la digestión y ayuda a la limpieza del colon.','Blueberry Collagen Peptide|Justificación: Ayuda a la reparación y fortalecimiento de tejidos gracias a su aporte de colágeno y antioxidantes.','Spirulina Plus Capsule|Justificación: Alimento rico en nutrientes que puede apoyar la recuperación general del organismo y la reparación de tejidos durante la fase de recuperación.','Cordyceps Capsule o Ganoderma Plus|Justificación: Estos hongos funcionales son conocidos por sus propiedades antiinflamatorias y por potenciar el sistema inmunológico, lo cual puede ayudar en la fase de recuperación.']]
+};
+
+/* ===== utilidades ===== */
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const COLORS=['#39e28f','#f5c542','#2fa2ff','#8c6bff','#22c2b8','#ff5f9e','#26ab9f'];
+const home=$('home'),detail=$('detail'),grid=$('grid'),q=$('q');
+let current=null;
+
+/* logo con respaldo */
+(function(){const i=$('logo'),m=$('mono');i.onload=()=>{i.style.display='block';m.style.display='none'};i.onerror=()=>{i.style.display='none'};i.src=LOGO_SRC})();
+/* estrellas */
+(function(){const f=$('stars'),fr=document.createDocumentFragment();for(let i=0;i<60;i++){const s=document.createElement('div'),z=Math.random()*2+.6;s.className='star';s.style.cssText=`width:${z}px;height:${z}px;top:${Math.random()*100}%;left:${Math.random()*100}%;animation-duration:${Math.random()*3+2}s;animation-delay:${Math.random()*3}s`;fr.appendChild(s)}f.appendChild(fr)})();
+
+/* toast */
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)}
+
+/* confeti */
+const cv=$('fx'),cx=cv.getContext('2d');let parts=[],on=false;
+function fit(){cv.width=innerWidth;cv.height=innerHeight}fit();addEventListener('resize',fit);
+function confetti(cols){if(reduce)return;for(let i=0;i<70;i++){const a=Math.random()*Math.PI*2,v=Math.random()*9+3;parts.push({x:innerWidth/2,y:innerHeight*.35,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4,w:Math.random()*7+4,h:Math.random()*4+3,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[i%cols.length],l:1})}if(!on){on=true;requestAnimationFrame(draw)}}
+function draw(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.l>0&&p.y<cv.height+20);parts.forEach(p=>{p.vy+=.3;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l-=.01;cx.save();cx.globalAlpha=Math.max(p.l,0);cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()});if(parts.length)requestAnimationFrame(draw);else{on=false;cx.clearRect(0,0,cv.width,cv.height)}}
+
+/* ===== lista de dolencias ===== */
+const tiles=L.map(([id,label],i)=>{const b=document.createElement('button');b.type='button';b.className='tile';b.textContent=label;b.style.setProperty('--ac',COLORS[i%COLORS.length]);b.dataset.k=norm(label);b.onclick=()=>show(id);grid.appendChild(b);return b});
+function filter(){const v=norm(q.value.trim());let n=0;tiles.forEach(t=>{const ok=!v||t.dataset.k.includes(v);t.style.display=ok?'':'none';if(ok)n++});$('empty').style.display=n?'none':'block';$('count').textContent=n+(n===1?' DOLENCIA':' DOLENCIAS')}
+q.addEventListener('input',filter);filter();
+
+/* ===== detalle ===== */
+function titleOf(id){const l=L.find(x=>x[0]===id)[1];return id==='ninos'?'Recomendaciones Especiales para Niños':'Recomendaciones para '+l}
+function show(id){
+  const d=D[id];if(!d)return;current=id;
+  const i=L.findIndex(x=>x[0]===id),ac=id==='ninos'?'#ff9800':COLORS[i%COLORS.length];
+  $('dcard').style.setProperty('--ac',ac);
+  $('dTitle').textContent=titleOf(id);$('dLead').textContent=d[0];
+  const box=$('dSups');box.innerHTML='';
+  d[1].forEach(s=>{const k=s.indexOf('|'),el=document.createElement('div');el.className='sup';const h=document.createElement('h4'),p=document.createElement('p');h.textContent=s.slice(0,k);p.textContent=s.slice(k+1);el.append(h,p);box.appendChild(el)});
+  const w=$('dWarn');if(d[2]){w.textContent=d[2];w.hidden=false}else w.hidden=true;
+  $('note').textContent=NOTE;
+  home.style.display='none';detail.classList.remove('show');void detail.offsetWidth;detail.classList.add('show');
+  scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+  confetti([ac,'#ffffff','#39e28f','#f5c542']);
+}
+function back(){detail.classList.remove('show');home.style.display='';current=null;q.value='';filter();scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
+$('back').onclick=back;$('back2').onclick=back;
+
+/* ===== copiar y WhatsApp ===== */
+function buildText(){
+  const d=D[current];let s=`🌟 *${titleOf(current)}* 🌟\n\n${d[0]}\n\n🌿 *Recomendaciones:*\n\n`;
+  d[1].forEach(x=>{const k=x.indexOf('|');s+=`💊 *${x.slice(0,k)}*\n${x.slice(k+1)}\n\n`});
+  if(d[2])s+=`⚠️ ${d[2]}\n\n`;
+  return s+`📝 _${NOTE}_`;
+}
+function fallbackCopy(t){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';document.body.appendChild(a);a.select();a.setSelectionRange(0,99999);let ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(a);return ok}
+$('copy').onclick=()=>{
+  if(!current)return;const t=buildText();
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(()=>toast('¡Información copiada!')).catch(()=>toast(fallbackCopy(t)?'¡Información copiada!':'No se pudo copiar. Usa el botón de WhatsApp.'))}
+  else toast(fallbackCopy(t)?'¡Información copiada!':'No se pudo copiar. Usa el botón de WhatsApp.');
+};
+$('wa').onclick=()=>{if(!current)return;const u='https://wa.me/?text='+encodeURIComponent(buildText());const w=window.open(u,'_blank','noopener');if(!w)location.href=u};
+</script>
+</body>
+</html>
