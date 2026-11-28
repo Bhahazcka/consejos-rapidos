@@ -19,9 +19,6 @@ body{min-height:100vh;min-height:100dvh;color:var(--hi);font-family:'Montserrat'
 .aurora{position:fixed;inset:-30%;z-index:0;pointer-events:none;background:conic-gradient(from 0deg at 50% 50%,rgba(57,226,143,.07),transparent 30%,rgba(34,194,184,.07) 55%,transparent 80%,rgba(57,226,143,.07));animation:spin 60s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
-.brand{position:absolute;top:clamp(12px,3vw,22px);left:clamp(12px,3vw,22px);z-index:10;width:clamp(44px,10vw,66px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:#0f351e;border:2px solid rgba(57,226,143,.6);box-shadow:0 0 18px rgba(57,226,143,.4)}
-.brand img{width:100%;height:100%;object-fit:contain;padding:4px;display:none}
-.brand b{font:800 clamp(.6rem,2.4vw,.8rem)/1 'Orbitron',sans-serif;color:var(--cy);letter-spacing:1px}
 header{position:relative;z-index:2;text-align:center;margin-top:clamp(10px,2vw,18px);max-width:680px;width:100%}
 .wordmark{font:800 clamp(1.5rem,6.4vw,2.4rem)/1 'Orbitron',sans-serif;letter-spacing:clamp(3px,1.4vw,8px);background:linear-gradient(180deg,#f2fdf7,#b4f2d3 35%,#59c48b 70%,#246b45);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 16px rgba(57,226,143,.4))}
 .tagline{margin-top:8px;font-size:clamp(.7rem,2.4vw,.85rem);font-weight:600;letter-spacing:2px;color:var(--lo)}
@@ -75,7 +72,6 @@ footer{position:relative;z-index:2;margin-top:clamp(26px,6vw,42px);text-align:ce
 </style>
 </head>
 <body>
-<div class="brand"><img id="logo" alt="Logo HGW"><b id="mono">HGW</b></div>
 <div class="aurora"></div><div id="stars"></div><canvas id="fx"></canvas>
 
 <header>
@@ -119,7 +115,6 @@ footer{position:relative;z-index:2;margin-top:clamp(26px,6vw,42px);text-align:ce
 <footer>Copyright©2026. Propiedad de TechRep S.R.L. Todos los derechos reservados.</footer>
 
 <script>
-const LOGO_SRC='https://static.wixstatic.com/media/d00cad_a73297e5a2a34f55a3233e9a439edaf1~mv2.png';
 const NOTE='Esta información se basa en los beneficios generales descritos por Health Green World (HGW). No sustituye el consejo médico profesional. Consulte siempre a su médico antes de iniciar cualquier suplemento.';
 const L=[['autismo','Autismo'],['alzheimer','Alzheimer'],['parkinson','Parkinson'],['ninos','Especial para Niños'],['acne','Acné'],['alergias','Alergias'],['anemia','Anemia'],['artritis','Artritis'],['asma','Asma y Tuberculosis'],['bajar-peso','Bajar de Peso'],['bulimia','Bulimia'],['cancer-colon','Cáncer de Colon'],['cancer-matriz','Cáncer de Matriz / Útero'],['cancer-mama','Cáncer de Mama'],['chagas','Chagas'],['conductores','Conductores de Automóvil'],['diabetes','Diabetes'],['dengue','Dengue'],['dolor-cabeza','Dolor de Cabeza o Resfrío'],['dolor-huesos','Dolor de Huesos'],['embarazadas','Embarazadas'],['embolia','Embolia'],['epilepsia','Epilepsia'],['estres','Estrés'],['estrenimiento','Estreñimiento'],['gastritis','Gastritis'],['helicobacter','Helicobacter Pylori'],['hernia','Hernia Inguinal'],['herpes-zoster','Herpes Zoster'],['higado-graso','Hígado Graso'],['infecciones-urinarias','Infecciones Urinarias'],['infertilidad','Infertilidad'],['inflamacion-vesicula','Inflamación de la Vesícula'],['leucemia','Leucemia'],['lupus','Lupus'],['madres','Madres de Familia'],['mareos-vertigo','Mareos o Vértigo'],['menopausia','Menopausia'],['migranas','Migrañas'],['nervios-paralisis','Nervios o Parálisis'],['poliglobulia','Poliglobulia'],['prevencion-cancer','Prevención del Cáncer'],['presion-alta','Presión Alta'],['presion-baja','Presión Baja'],['problemas-respiratorios','Problemas Respiratorios'],['problemas-vista','Problemas de la Vista'],['produccion-leche','Producción de Leche Materna'],['prostata-inflamada','Próstata Inflamada'],['quistes','Quistes'],['rinones-inflamados','Riñones Inflamados'],['salud-cerebro','Salud del Cerebro'],['sinusitis','Sinusitis'],['subir-peso','Subir de Peso'],['tiroides','Tiroides'],['tumores','Tumores'],['ulceras-sangrantes','Úlceras Sangrantes'],['varices','Várices'],['vesicula-apendicitis-higado','Vesícula Inflamada, Apendicitis e Hígado Graso'],['vitiligo','Vitiligo'],['apendicitis','Apendicitis']];
 /* Formato: id:[intro,[ "Producto|Justificación", ...], nota opcional] */
@@ -194,8 +189,6 @@ const COLORS=['#39e28f','#f5c542','#2fa2ff','#8c6bff','#22c2b8','#ff5f9e','#26ab
 const home=$('home'),detail=$('detail'),grid=$('grid'),q=$('q');
 let current=null;
 
-/* logo con respaldo */
-(function(){const i=$('logo'),m=$('mono');i.onload=()=>{i.style.display='block';m.style.display='none'};i.onerror=()=>{i.style.display='none'};i.src=LOGO_SRC})();
 /* estrellas */
 (function(){const f=$('stars'),fr=document.createDocumentFragment();for(let i=0;i<60;i++){const s=document.createElement('div'),z=Math.random()*2+.6;s.className='star';s.style.cssText=`width:${z}px;height:${z}px;top:${Math.random()*100}%;left:${Math.random()*100}%;animation-duration:${Math.random()*3+2}s;animation-delay:${Math.random()*3}s`;fr.appendChild(s)}f.appendChild(fr)})();
 
